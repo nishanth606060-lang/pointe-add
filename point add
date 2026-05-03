@@ -1,0 +1,13 @@
+const points = {};
+
+client.on('messageCreate', message => {
+  if (message.author.bot) return;
+
+  const user = message.author.id;
+
+  if (!points[user]) points[user] = 0;
+
+  points[user] += 1;
+
+  message.channel.send(`You now have ${points[user]} points`);
+});
